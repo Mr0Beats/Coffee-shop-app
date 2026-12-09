@@ -24,7 +24,7 @@ function App() {
   useEffect(() => {
     if (currentView === 'menu') {
       setIsLoading(true);
-      fetch('http://localhost:5000/api/products')
+      fetch('/api/products')
         .then((res) => res.json())
         .then((data) => { setProducts(data); setIsLoading(false); })
         .catch((error) => { console.error(error); setIsLoading(false); });
@@ -34,7 +34,7 @@ function App() {
   useEffect(() => {
     if (currentView === 'admin' && isAdminLoggedIn) {
       setIsLoading(true);
-      fetch('http://localhost:5000/api/orders', {
+      fetch('/api/orders', {
         headers: { 'Authorization': `Bearer ${adminToken}` }
       })
         .then((res) => { if (!res.ok) throw new Error(); return res.json(); })
@@ -63,7 +63,7 @@ function App() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ customerName, phone, pickupTime, items: cart })
@@ -83,7 +83,7 @@ function App() {
 
   const changeOrderStatus = async (orderId, newStatus) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/orders/${orderId}/status`, {
+      const res = await fetch(`/api/orders/${orderId}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminToken}` },
         body: JSON.stringify({ status: newStatus })
@@ -97,7 +97,7 @@ function App() {
   const handleAdminLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/auth/login', {
+      const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: e.target.username.value, password: e.target.password.value })
