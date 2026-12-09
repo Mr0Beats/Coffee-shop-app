@@ -32,25 +32,20 @@ jobs:
         push: true
         tags: ${{ secrets.DOCKER_USERNAME }}/coffee-frontend:latest
     
-    - name: Decode SSH Key
+    - name: Deploy to AWS EC2 natively
       run: |
-        echo "${{ secrets.EC2_SSH_KEY }}" | base64 --decode > ec2_key.pem
-        chmod 600 ec2_key.pem
-    
-    - name: Deploy to AWS EC2
-      uses: appleboy/ssh-action@v1.0.3
-      with:
-        host: ${{ secrets.EC2_HOST }}
-        username: ${{ secrets.EC2_USERNAME }}
-        key_path: ec2_key.pem
-        script: |
+        echo "${{ secrets.EC2_SSH_KEY }}" | base64 --decode > key.pem
+        chmod 400 key.pem
+        
+        mkdir -p ~/.ssh
+        ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
+        
+        ssh -i key.pem ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }} "
           mkdir -p ~/coffee-shop
           cd ~/coffee-shop
-          
           curl -o docker-compose.yml https://raw.githubusercontent.com/Mr0Beats/Coffee-shop-app/main/docker-compose.yml
-          
           export DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }}
-          
           sudo docker-compose down
           sudo docker-compose pull
           sudo docker-compose up -d
+        "
