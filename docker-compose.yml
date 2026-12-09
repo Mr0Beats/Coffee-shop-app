@@ -10,7 +10,7 @@ services:
       - mongo_data:/data/db
 
   backend:
-    build: ./backend
+    image: ${DOCKER_USERNAME}/coffee-backend:latest
     container_name: coffee_backend
     ports:
       - "5000:5000"
@@ -22,7 +22,7 @@ services:
       - mongodb
 
   frontend:
-    build: ./frontend
+    image: ${DOCKER_USERNAME}/coffee-frontend:latest
     container_name: coffee_frontend
     ports:
       - "80:80"
