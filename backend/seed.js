@@ -29,7 +29,7 @@ const sampleProducts = [
     description: 'Свіжий французький круасан з вершковим маслом.', 
     price: 45, 
     category: 'Десерти', 
-    imageUrl: 'https://images.unsplash.com/photo-1555507036-ab1f40ce88cb?q=80&w=600&auto=format&fit=crop' 
+    imageUrl: 'https://img.tsn.ua/cached/445/tsn-39e40e7436a3d6b560ed018f4e4f6552/thumbs/1200x630/8f/9c/4d9e5a6069c30ee8003b3571d2459c8f.jpeg' 
   },
   { 
     name: 'Канадські млинці', 
