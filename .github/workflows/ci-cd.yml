@@ -44,7 +44,9 @@ jobs:
           mkdir -p ~/coffee-shop
           cd ~/coffee-shop
           curl -o docker-compose.yml https://raw.githubusercontent.com/Mr0Beats/Coffee-shop-app/main/docker-compose.yml
-          export DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }}
+          
+          echo \"DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }}\" > .env
+          
           sudo docker compose down
           sudo docker compose pull
           sudo docker compose up -d
