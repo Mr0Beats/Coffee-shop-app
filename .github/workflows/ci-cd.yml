@@ -32,12 +32,17 @@ jobs:
         push: true
         tags: ${{ secrets.DOCKER_USERNAME }}/coffee-frontend:latest
     
+    - name: Decode SSH Key
+      run: |
+        echo "${{ secrets.EC2_SSH_KEY }}" | base64 --decode > ec2_key.pem
+        chmod 600 ec2_key.pem
+    
     - name: Deploy to AWS EC2
       uses: appleboy/ssh-action@v1.0.3
       with:
         host: ${{ secrets.EC2_HOST }}
         username: ${{ secrets.EC2_USERNAME }}
-        key: ${{ secrets.EC2_SSH_KEY }}
+        key_path: ec2_key.pem
         script: |
           mkdir -p ~/coffee-shop
           cd ~/coffee-shop
