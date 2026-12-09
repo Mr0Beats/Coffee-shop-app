@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const Order = require('../models/Order');
-const Product = require('../models/Product');
+const Order = require('../models/order');
+const Product = require('../models/product');
 const { protect } = require('../middlewares/authMiddleware');
 const { validateOrderData } = require('../middlewares/validate');
 
