@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   mongodb:
     image: mongo:latest
@@ -10,6 +8,7 @@ services:
       - mongo_data:/data/db
 
   backend:
+    build: ./backend
     image: ${DOCKER_USERNAME}/coffee-backend:latest
     container_name: coffee_backend
     ports:
@@ -22,6 +21,7 @@ services:
       - mongodb
 
   frontend:
+    build: ./frontend
     image: ${DOCKER_USERNAME}/coffee-frontend:latest
     container_name: coffee_frontend
     ports:

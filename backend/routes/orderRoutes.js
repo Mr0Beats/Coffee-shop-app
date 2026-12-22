@@ -7,7 +7,7 @@ const { validateOrderData } = require('../middlewares/validate');
 
 router.post('/', validateOrderData, async (req, res, next) => {
   try {
-    const { customerName, phone, pickupTime, items } = req.body;
+    const { customerName, phone, pickupTime, orderType, paymentMethod, items } = req.body;
     
     let calculatedTotal = 0;
     const orderItems = [];
@@ -33,6 +33,8 @@ router.post('/', validateOrderData, async (req, res, next) => {
       customerName,
       phone,
       pickupTime,
+      orderType,
+      paymentMethod,
       items: orderItems,
       totalPrice: calculatedTotal
     });
@@ -67,6 +69,19 @@ router.patch('/:id/status', protect, async (req, res, next) => {
     }
     
     res.json(updatedOrder);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/:id', async (req, res, next) => {
+  try {
+    const order = await Order.findById(req.params.id);
+    if (!order) {
+      res.status(404);
+      throw new Error('Замовлення не знайдено');
+    }
+    res.json(order);
   } catch (err) {
     next(err);
   }
