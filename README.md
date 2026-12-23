@@ -112,5 +112,22 @@ curl -X POST http://localhost/api/auth/register -H "Content-Type: application/js
 3. Підключається по SSH до сервера **AWS EC2**.
 4. Розгортає нову версію застосунку (Zero-downtime deployment).
 
+## Скріншоти
+
+**Сплеш-скрін та головна вітрина (Dark Mode):**
+<img width="4024" height="2540" alt="13 60 233 245_ (1)" src="https://github.com/user-attachments/assets/11f866fe-be36-4b0b-977e-b0cf45109c30" />
+<img width="4024" height="2540" alt="1" src="https://github.com/user-attachments/assets/deb8a094-3a55-499b-8f90-2558f9929902" />
+
+**Оформлення замовлення та Відстеження:**
+<img width="4024" height="2540" alt="2" src="https://github.com/user-attachments/assets/dc5a0160-92dc-4664-a103-2c5d113b9e61" />
+<img width="4024" height="2540" alt="3" src="https://github.com/user-attachments/assets/8e340371-6fec-45f1-a97a-cc9d53e3d115" />
+
+**Панель Баристи (Керування статусами):**
+<img width="4024" height="2540" alt="4" src="https://github.com/user-attachments/assets/53e275de-61d1-4f78-a420-8f30d0485133" />
+<img width="4024" height="2540" alt="6" src="https://github.com/user-attachments/assets/b1d0fa9a-f9ae-41f1-8925-89503c395ccd" />
+
+**Панель Адміністратора (RBAC - Додавання товару):**
+<img width="4024" height="2540" alt="5" src="https://github.com/user-attachments/assets/ba4d7ab9-8519-4440-acd0-88263a0d1853" />
+
 ---
 *Розроблено в рамках технологічної практики.*
